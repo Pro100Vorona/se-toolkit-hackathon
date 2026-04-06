@@ -1,8 +1,6 @@
 services:
   backend:
     build: ./backend
-    ports:
-      - "8000:8000"
     environment:
       - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
       - DB_HOST=postgres
@@ -22,8 +20,6 @@ services:
       - POSTGRES_DB=term_explainer
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
-    ports:
-      - "5432:5432"
     volumes:
       - pg_data:/var/lib/postgresql/data
     healthcheck:
