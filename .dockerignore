@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.env
+.env.secret
+*.egg-info/
+dist/
+build/
+.git/
+.github/
+.vscode/
+.qwen/
