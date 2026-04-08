@@ -186,14 +186,14 @@ def build_quiz_prompt(terms: list[dict], num_questions: int, question_types: lis
     terms_text = "\n".join([f"- {t['term']}: {t['explanation']}" for t in terms])
     types_str = ", ".join(question_types)
     return (
-        f"Generate a quiz with {num_questions} questions based on these terms:\n{terms_text}\n\n"
-        f"Question types: {types_str}\n\n"
+        f"Generate a quiz with EXACTLY {num_questions} questions based on these terms:\n{terms_text}\n\n"
+        f"Question types allowed: {types_str}\n\n"
+        f"⚠️ IMPORTANT: You MUST return EXACTLY {num_questions} questions in the JSON array. Not more, not less.\n\n"
         f"Return ONLY valid JSON array with this exact structure:\n"
         f"[\n"
         f'  {{"id": 1, "type": "multiple_choice", "question": "...", "term": "...", "options": ["A", "B", "C", "D"], "correct_index": 0}},\n'
         f'  {{"id": 2, "type": "true_false", "question": "...", "term": "...", "statement": "...", "correct": true}},\n'
-        f'  {{"id": 3, "type": "short_answer", "question": "...", "term": "...", "hint": "..."}},\n'
-        f'  {{"id": 4, "type": "matching", "question": "Match terms with definitions", "pairs": {{"term1": "def1", "term2": "def2"}}}}\n'
+        f'  {{"id": 3, "type": "matching", "question": "Match terms with definitions", "pairs": {{"term1": "def1", "term2": "def2"}}}}\n'
         f"]\n\n"
         f"Use ONLY the language of the terms provided. No extra text, just JSON."
     )
@@ -489,7 +489,7 @@ async def get_history():
     pool = await get_db()
     if pool and use_db:
         async with pool.acquire() as conn:
-            rows = await conn.fetch("SELECT term, explanation, language, level, created_at FROM terms ORDER BY created_at DESC LIMIT 50")
+            rows = await conn.fetch("SELECT term, explanation, language, level, created_at AS timestamp FROM terms ORDER BY created_at DESC LIMIT 50")
             return [dict(r) for r in rows]
     return history
 
